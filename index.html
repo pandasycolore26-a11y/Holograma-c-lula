@@ -2,20 +2,12 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Holograma</title>
 
 <style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
 html,body{
+    margin:0;
     width:100%;
     height:100%;
     background:black;
@@ -32,142 +24,70 @@ html,body{
     justify-content:center;
     align-items:center;
     color:white;
-    z-index:100;
     text-align:center;
-    padding:30px;
+    z-index:10;
 }
 
 button{
-    margin-top:20px;
     padding:15px 30px;
     font-size:18px;
-    cursor:pointer;
-}
-
-#contenedor{
-    width:100vw;
-    height:100vh;
-    display:none;
-    background:black;
+    margin-top:20px;
 }
 
 iframe{
-    width:100%;
-    height:100%;
+    width:100vw;
+    height:100vh;
     border:none;
-}
-
-#rotar{
-    position:fixed;
-    width:100%;
-    height:100%;
-    background:black;
-    color:white;
     display:none;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-    z-index:200;
-    padding:30px;
-    font-size:22px;
 }
-
 </style>
-</head>
 
+</head>
 <body>
 
 <div id="inicio">
 
-    <h2>Experiencia Holográfica</h2>
+<h2>Experiencia Holográfica</h2>
 
-    <p>
-        Coloca tu teléfono horizontalmente y presiona iniciar.
-    </p>
+<p>
+Gire el teléfono horizontalmente y presione iniciar.
+</p>
 
-    <button onclick="iniciar()">
-        Iniciar experiencia
-    </button>
+<button onclick="iniciar()">
+Iniciar experiencia
+</button>
 
 </div>
-
-<div id="rotar">
-    Gira tu dispositivo horizontalmente.
-</div>
-
-<div id="contenedor">
 
 <iframe
-id="youtube"
+id="video"
 allow="autoplay; fullscreen"
-allowfullscreen
-src="">
+allowfullscreen>
 </iframe>
-
-</div>
 
 <script>
 
-function comprobarOrientacion(){
+function iniciar(){
 
-    if(window.innerHeight >
-       window.innerWidth){
+    document.getElementById("inicio")
+    .style.display = "none";
 
-        document.getElementById("rotar")
-        .style.display="flex";
+    const iframe =
+    document.getElementById("video");
 
-    }else{
+    iframe.style.display = "block";
 
-        document.getElementById("rotar")
-        .style.display="none";
+    iframe.src =
+    "https://www.youtube.com/embed/NCXKdQSWzRY?autoplay=1&mute=1&loop=1&playlist=NCXKdQSWzRY&controls=0&rel=0&modestbranding=1&playsinline=1";
+
+    if(document.documentElement.requestFullscreen){
+
+        document.documentElement
+        .requestFullscreen();
 
     }
 
 }
-
-async function iniciar(){
-
-    document.getElementById("inicio")
-    .style.display="none";
-
-    document.getElementById("contenedor")
-    .style.display="block";
-
-    try{
-
-        if(document.documentElement.requestFullscreen){
-
-            await document.documentElement
-            .requestFullscreen();
-
-        }
-
-    }catch(e){}
-
-    try{
-
-        if(screen.orientation &&
-           screen.orientation.lock){
-
-            await screen.orientation
-            .lock("landscape");
-
-        }
-
-    }catch(e){}
-
-    document.getElementById("youtube")
-    .src =
-    "https://www.youtube.com/embed/zAHABDYMxcg?autoplay=1&mute=1&loop=1&playlist=zAHABDYMxcg&controls=0&rel=0&modestbranding=1&playsinline=1";
-
-    comprobarOrientacion();
-
-}
-
-window.addEventListener(
-    "resize",
-    comprobarOrientacion
-);
 
 </script>
 
